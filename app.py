@@ -21,12 +21,12 @@ def process_generation(prompt, main_image, *char_inputs):
 
 with gr.Blocks(theme=gr.themes.Soft()) as demo:
     gr.Markdown("# Sora 2 - MiniMax-H3 Video Generator")
-    
+
     with gr.Row():
         with gr.Column(scale=2):
             prompt = gr.Textbox(label="Prompt", placeholder="Describe the scene you want to generate...", lines=3)
             main_image = gr.Image(label="Base Image Reference (Optional)", type="filepath")
-            
+
             with gr.Accordion("Character Reference Library (Optional - Up to 10)", open=False):
                 char_inputs = []
                 for i in range(10):
@@ -34,13 +34,13 @@ with gr.Blocks(theme=gr.themes.Soft()) as demo:
                         c_img = gr.Image(label=f"Char {i+1} Image", type="filepath")
                         c_txt = gr.Textbox(label=f"Char {i+1} Name/Description")
                         char_inputs.extend([c_img, c_txt])
-            
+
             generate_btn = gr.Button("Generate Video (19:6, 15s)", variant="primary")
 
         with gr.Column(scale=1):
             gr.Markdown("### Video Library")
             library_gallery = gr.Gallery(value=get_all_videos(), label="Generated History", columns=1)
-    
+
     with gr.Row():
         output_video = gr.Video(label="Latest Generation")
 
@@ -52,3 +52,5 @@ with gr.Blocks(theme=gr.themes.Soft()) as demo:
 
 if __name__ == "__main__":
     demo.launch()
+
+app = demo
